@@ -1,0 +1,24 @@
+# Environments
+.venv/
+venv/
+env/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# IDEs and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Large Data & Large Models
+# We'll ignore the massive raw datasets and heavy deep learning models,
+# but keep the generated metrics/figures for the repo.
+data/raw_data/
+data/processed_data/
+outputs/*.h5
+outputs/*.pkl
