@@ -15,20 +15,20 @@ def get_recommendations(cluster_id, input_data):
     
     # Base recommendations
     if cluster_id == 0:
-        recommendations.append("💳 **Product:** Standard Cash-Back Credit Card")
-        recommendations.append("🏦 **Service:** Basic High-Yield Savings Account.")
+        recommendations.append("💳 **Sản phẩm:** Thẻ tín dụng hoàn tiền tiêu chuẩn")
+        recommendations.append("🏦 **Dịch vụ:** Tài khoản tiết kiệm lãi suất cao cơ bản.")
         
     elif cluster_id == 1:
-        recommendations.append("🛫 **Product:** Premium Travel Rewards Card (e.g., Chase Sapphire Reserve, Amex Platinum)")
-        recommendations.append("🎩 **Service:** 24/7 Concierge Service and VIP Airport Lounge Access.")
+        recommendations.append("🛫 **Sản phẩm:** Thẻ phần thưởng du lịch cao cấp (vd: Chase Sapphire Reserve, Amex Platinum)")
+        recommendations.append("🎩 **Dịch vụ:** Dịch vụ hỗ trợ 24/7 và quyền truy cập phòng chờ sân bay VIP.")
             
     elif cluster_id == 2:
-        recommendations.append("📉 **Product:** Low-APR Balance Transfer Credit Card")
-        recommendations.append("🤝 **Service:** Debt Consolidation Loan.")
+        recommendations.append("📉 **Sản phẩm:** Thẻ tín dụng chuyển số dư có APR thấp")
+        recommendations.append("🤝 **Dịch vụ:** Khoản vay hợp nhất nợ.")
             
     elif cluster_id == 3:
-        recommendations.append("🆓 **Product:** No-Annual-Fee Rewards Card")
-        recommendations.append("🤖 **Service:** Automated Investing (Robo-Advisor) linked to checking account.")
+        recommendations.append("🆓 **Sản phẩm:** Thẻ phần thưởng không phí thường niên")
+        recommendations.append("🤖 **Dịch vụ:** Đầu tư tự động (Robo-advisor) liên kết với tài khoản vãng lai.")
             
     return recommendations
 

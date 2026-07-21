@@ -189,18 +189,15 @@ def main():
     plot_confusion_matrix(y_test, rf_preds, "Random Forest", "cm_rf.png")
     plot_confusion_matrix(y_test, dnn_preds, "Deep Neural Network", "cm_dnn.png")
     
-    # 2.8 Feature Importances (Auxiliary Model for Interpretability)
-    print("\n--- Training Auxiliary RF for Feature Importance ---")
-    from sklearn.ensemble import RandomForestClassifier
-    aux_rf = RandomForestClassifier(n_estimators=100, random_state=42, n_jobs=-1)
-    aux_rf.fit(X_train_scaled, y_train)
-    
-    importances = aux_rf.feature_importances_
+    # 2.8 Feature Importances (Mutual Information)
+    print("\n--- Calculating Feature Importance via Mutual Information ---")
+    from sklearn.feature_selection import mutual_info_classif
+    importances = mutual_info_classif(X_train_scaled, y_train, random_state=42)
     feature_names = scaler.feature_names_in_
     indices = np.argsort(importances)[::-1]
     
     plt.figure(figsize=(10, 8))
-    plt.title("Feature Importances (Original Features)")
+    plt.title("Feature Importances (Mutual Information)")
     plt.bar(range(len(importances)), importances[indices], align="center", color='teal')
     plt.xticks(range(len(importances)), [feature_names[i] for i in indices], rotation=90)
     plt.xlim([-1, len(importances)])

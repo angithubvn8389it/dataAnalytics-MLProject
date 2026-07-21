@@ -11,7 +11,7 @@ if base_dir not in sys.path:
 
 from src.recommendation import predict_and_recommend
 
-st.set_page_config(page_title="Customer Segmentation Dashboard", page_icon="🏦", layout="wide")
+st.set_page_config(page_title="Dashboard phân khúc khách hàng", page_icon="🏦", layout="wide")
 
 # Inject Custom CSS for Demo Polish
 st.markdown("""
@@ -44,9 +44,9 @@ st.markdown("""
 """, unsafe_allow_html=True)
 
 # Hero Section
-st.title("🏦 Bank Customer Classification & Segmentation Dashboard")
+st.title("🏦 Dashboard phân loại & phân khúc khách hàng ngân hàng")
 st.markdown("""
-Welcome to the interactive customer segmentation dashboard. This tool provides an overview of the exploratory data analysis, clustering results, classification model performances, and an AI-driven **Personalized Recommendation Engine**.
+Chào mừng bạn đến với dashboard phân khúc khách hàng tương tác. Công cụ này cung cấp cái nhìn tổng quan về phân tích dữ liệu khám phá, kết quả phân cụm, hiệu suất mô hình phân loại và **Công cụ đề xuất cá nhân hóa** do AI thúc đẩy.
 ***
 """)
 
@@ -58,15 +58,15 @@ def load_image(img_path):
 
 # Tabs with modern icons
 tab1, tab2, tab3, tab4, tab5 = st.tabs([
-    "📊 Data Overview", 
-    "🔍 Exploratory Data Analysis", 
-    "🧩 Clustering Results", 
-    "🤖 Classification Models", 
-    "💡 Recommendation Engine"
+    "📊 Tổng quan dữ liệu", 
+    "🔍 Phân tích khám phá dữ liệu", 
+    "🧩 Kết quả phân cụm", 
+    "🤖 Mô hình phân loại", 
+    "💡 Công cụ đề xuất"
 ])
 
 with tab1:
-    st.header("📊 Dataset Overview")
+    st.header("📊 Tổng quan tập dữ liệu")
     data_path = os.path.join(base_dir, 'data', 'raw_data', 'creditcardDataset.csv')
     
     if os.path.exists(data_path):
@@ -75,167 +75,167 @@ with tab1:
         # Display high-level metrics
         col1, col2, col3, col4 = st.columns(4)
         with col1:
-            st.metric(label="Total Customers", value=f"{df.shape[0]:,}")
+            st.metric(label="Tổng khách hàng", value=f"{df.shape[0]:,}")
         with col2:
-            st.metric(label="Raw Features (Cols)", value=df.shape[1])
+            st.metric(label="Đặc trưng thô (cột)", value=df.shape[1])
         with col3:
-            st.metric(label="Training Features", value=20, delta="3 Engineered Features")
+            st.metric(label="Đặc trưng huấn luyện", value=20, delta="3 đặc trưng bổ sung")
         with col4:
-            st.metric(label="Missing Values", value=df.isnull().sum().sum())
+            st.metric(label="Giá trị thiếu", value=df.isnull().sum().sum())
             
-        st.markdown("### Preview of the Raw Data")
+        st.markdown("### Xem trước dữ liệu thô")
         st.dataframe(df.head(10), use_container_width=True)
         
-        with st.expander("View Statistical Summary"):
+        with st.expander("Xem tóm tắt thống kê"):
             st.write(df.describe())
     else:
-        st.warning("Dataset not found. Please run the main pipeline first.")
+        st.warning("Không tìm thấy tập dữ liệu. Vui lòng chạy pipeline chính trước.")
 
 with tab2:
-    st.header("🔍 Exploratory Data Analysis")
+    st.header("🔍 Phân tích khám phá dữ liệu")
     
-    st.subheader("Feature Distributions")
-    with st.expander("Why look at distributions?", expanded=False):
-        st.write("Understanding the distribution of each feature helps us identify skewness, outliers, and the need for scaling before feeding the data into machine learning models.")
+    st.subheader("Phân phối đặc trưng")
+    with st.expander("Tại sao cần xem xét phân phối?", expanded=False):
+        st.write("Hiểu được sự phân phối của từng đặc trưng giúp chúng ta xác định độ lệch, ngoại lệ và nhu cầu chuẩn hóa dữ liệu trước khi đưa vào mô hình học máy.")
     img_dist = load_image(os.path.join(base_dir, 'figures', 'feature_distributions.png'))
     if img_dist:
         st.image(img_dist, use_container_width=True)
         
-    st.subheader("Feature Boxplots")
-    with st.expander("Why look at boxplots?", expanded=False):
-        st.write("Boxplots help visually identify outliers and understand the spread, quartiles, and median of the data, which is crucial for anomaly detection.")
+    st.subheader("Biểu đồ hộp các đặc trưng")
+    with st.expander("Tại sao cần xem biểu đồ hộp?", expanded=False):
+        st.write("Biểu đồ hộp giúp nhận diện trực quan các ngoại lệ và hiểu sự phân tán, các tứ phân vị, và trung vị của dữ liệu, điều này rất quan trọng để phát hiện bất thường.")
     img_box = load_image(os.path.join(base_dir, 'figures', 'boxplot_before_after_preprocessing.png'))
     if img_box:
-        st.image(img_box, caption="Feature Boxplots (Before vs After Preprocesing)", use_container_width=True)
+        st.image(img_box, caption="Biểu đồ hộp đặc trưng (trước vs sau khi tiền xử lý)", use_container_width=True)
         
-    st.subheader("Data Amount Before and  Preprocessing Differences")
+    st.subheader("Khối lượng dữ liệu trước và sau tiền xử lý")
     # Explicitly show the dataset counts
     col_num1, col_num2, col_num3 = st.columns(3)
     with col_num1:
-        st.metric(label="Rows Before Preprocessing", value="8,950")
+        st.metric(label="Dòng trước tiền xử lý", value="8,950")
     with col_num2:
-        st.metric(label="Rows After Preprocessing", value="8,950", delta="0 rows dropped (Imputed instead)")
+        st.metric(label="Dòng sau tiền xử lý", value="8,950", delta="0 dòng bị bỏ (Đã được điền thay thế)")
     img_data_amt = load_image(os.path.join(base_dir, 'figures', 'data_amount_preprocessing.png'))
     if img_data_amt:
-        st.image(img_data_amt, caption="Data Amount (Before vs After)", use_container_width=True)
+        st.image(img_data_amt, caption="Khối lượng dữ liệu (trước vs sau)", use_container_width=True)
     
-    st.subheader("Correlation Heatmap")
+    st.subheader("Bản đồ nhiệt tương quan")
     img_corr = load_image(os.path.join(base_dir, 'figures', 'correlation_heatmap.png'))
     if img_corr:
         st.image(img_corr, use_container_width=True)
 
 with tab3:
-    st.header("🧩 Clustering Results (Autoencoder + K-Means)")
-    st.markdown("We used a Deep Learning **Autoencoder** to compress the high-dimensional financial data into a rich latent space, followed by **K-Means clustering**.")
+    st.header("🧩 Kết quả phân cụm (Autoencoder + K-Means)")
+    st.markdown("Chúng tôi đã sử dụng **Autoencoder** Học Sâu để nén dữ liệu tài chính đa chiều vào một không gian tiềm ẩn phong phú, sau đó là **phân cụm K-Means**.")
     
-    st.subheader("Optimal k Evaluation")
-    with st.expander("How did we choose k=4?"):
-        st.markdown("To justify our choice of `k=4` clusters, we evaluated the K-Means inertia (Elbow Method) and Silhouette Score for k ranging from 2 to 10. You can observe the 'elbow' forming around 4, balancing cluster cohesion with complexity.")
+    st.subheader("Đánh giá k tối ưu")
+    with st.expander("Chúng tôi đã chọn k=4 như thế nào?"):
+        st.markdown("Để chứng minh việc chọn `k=4` cụm, chúng tôi đã đánh giá quán tính K-Means (Phương Pháp Khuỷu Tay) và Điểm Silhouette cho k từ 2 đến 10. Bạn có thể thấy 'khuỷu tay' hình thành quanh mức 4, cân bằng sự gắn kết cụm với độ phức tạp.")
     
     col_eval1, col_eval2 = st.columns(2)
     with col_eval1:
         img_elbow = load_image(os.path.join(base_dir, 'figures', 'elbow_method.png'))
         if img_elbow:
-            st.image(img_elbow, caption="Elbow Method (Inertia)", use_container_width=True)
+            st.image(img_elbow, caption="Phương pháp khuỷu tay (quán tính)", use_container_width=True)
     with col_eval2:
         img_sil_k = load_image(os.path.join(base_dir, 'figures', 'silhouette_vs_k.png'))
         if img_sil_k:
-            st.image(img_sil_k, caption="Silhouette Score vs k", use_container_width=True)
+            st.image(img_sil_k, caption="Điểm Silhouette vs k", use_container_width=True)
             
-    st.subheader("Final Segments (k=4)")
+    st.subheader("Phân khúc cuối cùng (k=4)")
     
     st.info("""
-    **Business Cluster Profiles:**
-    - 🟢 **Cluster 0: Budget Customers** (Moderate spenders with low debt)
-    - 🔵 **Cluster 1: Premium Customers** (High limits, extremely high purchases, large payments)
-    - 🔴 **Cluster 2: High-Risk Customers** (Low purchases, but carry massive cash-advance debt)
-    - 🟡 **Cluster 3: Regular Customers** (Near $0 balances, but active payers)
+    **Hồ sơ cụm doanh nghiệp:**
+    - 🟢 **Cụm 0: Khách hàng tiết kiệm** (Chi tiêu vừa phải, nợ thấp)
+    - 🔵 **Cụm 1: Khách hàng cao cấp** (Hạn mức cao, mua sắm cực lớn, thanh toán nhiều)
+    - 🔴 **Cụm 2: Khách hàng rủi ro cao** (Mua sắm ít, nhưng mang nợ tạm ứng tiền mặt khổng lồ)
+    - 🟡 **Cụm 3: Khách hàng thường xuyên** (Số dư gần $0, nhưng thanh toán tích cực)
     """)
     
     col_pca, col_tsne = st.columns(2)
     with col_pca:
         img_pca = load_image(os.path.join(base_dir, 'outputs', 'customer_segments_pca.png'))
         if img_pca:
-            st.image(img_pca, caption="2D PCA of Customer Clusters", use_container_width=True)
+            st.image(img_pca, caption="2D PCA cụm khách hàng", use_container_width=True)
     with col_tsne:
         img_tsne = load_image(os.path.join(base_dir, 'outputs', 'customer_segments_tsne.png'))
         if img_tsne:
-            st.image(img_tsne, caption="2D t-SNE (Better Separation)", use_container_width=True)
+            st.image(img_tsne, caption="2D t-SNE (phân tách tốt hơn)", use_container_width=True)
             
 
 with tab4:
-    st.header("🤖 Classification Models")
-    st.markdown("We trained a **Random Forest** and a **Deep Neural Network** to classify new customers into the clusters.")
+    st.header("🤖 Mô hình phân loại")
+    st.markdown("Chúng tôi đã huấn luyện **Rừng Ngẫu Nhiên (Random Forest)** và **Mạng Nơ-ron Sâu (Deep Neural Network)** để phân loại khách hàng mới vào các cụm.")
     
-    st.subheader("ROC Curves")
-    with st.expander("Why is the AUC exactly 1.00?"):
-        st.info("The labels used for training these classifiers were generated by a K-Means algorithm on the autoencoder's latent space. Because both Random Forest and the DNN are highly expressive models, they can perfectly learn the distinct decision boundaries established by K-Means. This results in near-perfect classification (AUC = 1.00) on the test set.")
+    st.subheader("Đường cong ROC")
+    with st.expander("Tại sao AUC lại chính xác là 1.00?"):
+        st.info("Các nhãn được sử dụng để huấn luyện các bộ phân loại này được tạo ra bởi thuật toán K-Means trên không gian tiềm ẩn của autoencoder. Vì cả Random Forest và DNN đều là những mô hình có khả năng biểu diễn cao, chúng có thể học hoàn hảo các ranh giới quyết định khác biệt được thiết lập bởi K-Means. Điều này dẫn đến phân loại gần như hoàn hảo (AUC = 1.00) trên tập kiểm tra.")
     
     col1, col2 = st.columns(2)
     with col1:
         img_roc_rf = load_image(os.path.join(base_dir, 'figures', 'roc_curve_rf.png'))
         if img_roc_rf:
-            st.image(img_roc_rf, caption="Random Forest ROC Curve", use_container_width=True)
+            st.image(img_roc_rf, caption="Đường cong ROC Random Forest", use_container_width=True)
     with col2:
         img_roc_dnn = load_image(os.path.join(base_dir, 'figures', 'roc_curve_dnn.png'))
         if img_roc_dnn:
-            st.image(img_roc_dnn, caption="Deep Neural Network ROC Curve", use_container_width=True)
+            st.image(img_roc_dnn, caption="Đường cong ROC Deep Neural Network", use_container_width=True)
             
-    st.subheader("Confusion Matrices")
-    st.markdown("These heatmaps show exactly how many test samples were correctly predicted versus how many were confused with another class.")
+    st.subheader("Ma trận nhầm lẫn")
+    st.markdown("Các bản đồ nhiệt này cho thấy chính xác số lượng mẫu kiểm tra được dự đoán đúng so với số lượng bị nhầm với lớp khác.")
     col3, col4 = st.columns(2)
     with col3:
         img_cm_rf = load_image(os.path.join(base_dir, 'figures', 'cm_rf.png'))
         if img_cm_rf:
-            st.image(img_cm_rf, caption="Random Forest Confusion Matrix", use_container_width=True)
+            st.image(img_cm_rf, caption="Ma trận nhầm lẫn Random Forest", use_container_width=True)
     with col4:
         img_cm_dnn = load_image(os.path.join(base_dir, 'figures', 'cm_dnn.png'))
         if img_cm_dnn:
-            st.image(img_cm_dnn, caption="Deep Neural Network Confusion Matrix", use_container_width=True)
+            st.image(img_cm_dnn, caption="Ma trận nhầm lẫn Deep Neural Network", use_container_width=True)
 
     img_f1 = load_image(os.path.join(base_dir, 'figures', 'model_vs_f1_score.png'))
     if img_f1:
-        st.image(img_f1, caption="F1-Score Comparison", use_container_width=True)
+        st.image(img_f1, caption="So sánh điểm F1", use_container_width=True)
             
-    st.subheader("Feature Importances")
-    with st.expander("Read more about feature importances"):
-        st.markdown("Because our primary models are trained on the compressed latent space of an Autoencoder, their direct feature importances are not easily interpretable. To explain which original features drive the customer segmentations, we trained an auxiliary Random Forest model directly on the scaled original features.")
+    st.subheader("Tầm quan trọng của đặc trưng")
+    with st.expander("Đọc thêm về tầm quan trọng của đặc trưng"):
+        st.markdown("Bởi vì các mô hình chính của chúng tôi được huấn luyện trên không gian tiềm ẩn đã nén của Autoencoder, nên không dễ giải thích trực tiếp tầm quan trọng của các đặc trưng. Để giải thích đặc trưng ban đầu nào thúc đẩy phân khúc khách hàng, chúng tôi đã huấn luyện một mô hình Random Forest phụ trực tiếp trên các đặc trưng ban đầu đã được chuẩn hóa.")
     
     img_feat_imp = load_image(os.path.join(base_dir, 'figures', 'feature_importances.png'))
     if img_feat_imp:
-        st.image(img_feat_imp, caption="Feature Importances (via Auxiliary Model)", use_container_width=True)
+        st.image(img_feat_imp, caption="Tầm quan trọng của đặc trưng (qua mô hình phụ)", use_container_width=True)
             
-    st.subheader("DNN Training History")
+    st.subheader("Lịch sử huấn luyện DNN")
     col5, col6 = st.columns(2)
     with col5:
         img_acc = load_image(os.path.join(base_dir, 'figures', 'epoch_vs_accuracy.png'))
         if img_acc:
-            st.image(img_acc, caption="Epoch vs Accuracy", use_container_width=True)
+            st.image(img_acc, caption="Epoch vs độ chính xác", use_container_width=True)
     with col6:
         img_loss = load_image(os.path.join(base_dir, 'figures', 'epoch_vs_loss.png'))
         if img_loss:
-            st.image(img_loss, caption="Epoch vs Loss", use_container_width=True)
+            st.image(img_loss, caption="Epoch vs tổn thất (Loss)", use_container_width=True)
 
 with tab5:
-    st.header("💡 Personalized Recommendation Engine")
-    st.markdown("Input customer financial metrics below to classify their profile and receive tailored banking service recommendations in real-time.")
+    st.header("💡 Công cụ đề xuất cá nhân hóa")
+    st.markdown("Nhập các số liệu tài chính của khách hàng dưới đây để phân loại hồ sơ của họ và nhận các đề xuất dịch vụ ngân hàng phù hợp theo thời gian thực.")
     
     with st.form("recommendation_form"):
-        st.subheader("Customer Financial Data")
+        st.subheader("Dữ liệu tài chính khách hàng")
         col_a, col_b, col_c = st.columns(3)
         with col_a:
-            balance = st.number_input("Balance ($)", min_value=0.0, value=1500.0)
-            purchases = st.number_input("Purchases ($)", min_value=0.0, value=500.0)
-            cash_advance = st.number_input("Cash Advance ($)", min_value=0.0, value=0.0)
+            balance = st.number_input("Số dư ($)", min_value=0.0, value=1500.0)
+            purchases = st.number_input("Mua sắm ($)", min_value=0.0, value=500.0)
+            cash_advance = st.number_input("Tạm ứng tiền mặt ($)", min_value=0.0, value=0.0)
         with col_b:
-            credit_limit = st.number_input("Credit Limit ($)", min_value=0.0, value=5000.0)
-            payments = st.number_input("Payments ($)", min_value=0.0, value=1000.0)
-            min_payments = st.number_input("Minimum Payments ($)", min_value=0.0, value=200.0)
+            credit_limit = st.number_input("Hạn mức tín dụng ($)", min_value=0.0, value=5000.0)
+            payments = st.number_input("Thanh toán ($)", min_value=0.0, value=1000.0)
+            min_payments = st.number_input("Thanh toán tối thiểu ($)", min_value=0.0, value=200.0)
         with col_c:
-            tenure = st.number_input("Tenure (Months)", min_value=1, max_value=12, value=12)
-            prc_full_payment = st.number_input("Pct Full Payment (0-1)", min_value=0.0, max_value=1.0, value=0.1)
+            tenure = st.number_input("Kỳ hạn (tháng)", min_value=1, max_value=12, value=12)
+            prc_full_payment = st.number_input("Tỷ lệ thanh toán đầy đủ (0-1)", min_value=0.0, max_value=1.0, value=0.1)
             
-        submitted = st.form_submit_button("Predict Profile & Get Recommendations", use_container_width=True)
+        submitted = st.form_submit_button("Dự đoán hồ sơ & nhận đề xuất", use_container_width=True)
         
     if submitted:
         # Build dictionary of inputs
@@ -250,35 +250,35 @@ with tab5:
             'PRC_FULL_PAYMENT': prc_full_payment
         }
         
-        with st.spinner("Analyzing customer data through Deep Neural Network..."):
+        with st.spinner("Đang phân tích dữ liệu khách hàng qua Mạng Nơ-ron Sâu..."):
             try:
                 cluster_id, recs = predict_and_recommend(input_dict, base_dir)
                 
                 # Map ID to name
                 cluster_names = {
-                    0: "Budget Customers",
-                    1: "Premium Customers",
-                    2: "High-Risk Customers",
-                    3: "Regular Customers"
+                    0: "Khách hàng tiết kiệm",
+                    1: "Khách hàng cao cấp",
+                    2: "Khách hàng rủi ro cao",
+                    3: "Khách hàng thường xuyên"
                 }
                 
                 profile_name = cluster_names.get(cluster_id)
                 st.markdown("---")
-                st.markdown(f"<h3 style='text-align: center; color: #1E88E5;'>🎉 Predicted Profile: {profile_name}</h3>", unsafe_allow_html=True)
-                st.markdown(f"<p style='text-align: center; font-size: 1.1em;'>Based on the provided metrics, this customer belongs to <b>Cluster {cluster_id}</b>.</p>", unsafe_allow_html=True)
+                st.markdown(f"<h3 style='text-align: center; color: #1E88E5;'>🎉 Hồ sơ dự đoán: {profile_name}</h3>", unsafe_allow_html=True)
+                st.markdown(f"<p style='text-align: center; font-size: 1.1em;'>Dựa trên các số liệu được cung cấp, khách hàng này thuộc về <b>Cụm {cluster_id}</b>.</p>", unsafe_allow_html=True)
                 st.markdown("<br>", unsafe_allow_html=True)
                 
                 # Separate product and service
-                prod_rec = [r for r in recs if "Product" in r]
-                serv_rec = [r for r in recs if "Service" in r]
+                prod_rec = [r for r in recs if "Sản phẩm" in r]
+                serv_rec = [r for r in recs if "Dịch vụ" in r]
                 
                 col1, col2 = st.columns(2)
                 
                 with col1:
-                    st.info(f"#### 💳 Recommended Product\n\n**{prod_rec[0].split('** ')[-1]}**" if prod_rec else "#### 💳 Recommended Product\n\nN/A")
+                    st.info(f"#### 💳 Sản phẩm được đề xuất\n\n**{prod_rec[0].split('** ')[-1]}**" if prod_rec else "#### 💳 Sản phẩm được đề xuất\n\nN/A")
                 
                 with col2:
-                    st.success(f"#### 🏦 Recommended Service\n\n**{serv_rec[0].split('** ')[-1]}**" if serv_rec else "#### 🏦 Recommended Service\n\nN/A")
+                    st.success(f"#### 🏦 Dịch vụ được đề xuất\n\n**{serv_rec[0].split('** ')[-1]}**" if serv_rec else "#### 🏦 Dịch vụ được đề xuất\n\nN/A")
                     
             except Exception as e:
-                st.error(f"An error occurred: {e}. Please ensure the models have been trained by running `main.py` first.")
+                st.error(f"Đã xảy ra lỗi: {e}. Vui lòng đảm bảo các mô hình đã được huấn luyện bằng cách chạy `main.py` trước.")
