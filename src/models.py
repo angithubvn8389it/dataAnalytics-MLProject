@@ -41,7 +41,7 @@ def train_baseline_model(X_train, X_test, y_train, y_test):
     
     target_names = ["Budget Customers", "Premium Customers", "High-Risk Customers", "Regular Customers"]
     print("Random Forest Accuracy:", acc)
-    print("\nRandom Forest Classification Report:\n", classification_report(y_test, rf_preds, target_names=target_names))
+    print("\nRandom Forest Classification Report:\n", classification_report(y_test, rf_preds, labels=[0, 1, 2, 3], target_names=target_names, zero_division=0))
     
     # Save metrics to CSV
     import pandas as pd
@@ -121,7 +121,7 @@ def train_deep_learning_model(X_train, X_val, X_test, y_train, y_val, y_test, nu
         roc_auc = float('nan')
     
     target_names = ["Budget Customers", "Premium Customers", "High-Risk Customers", "Regular Customers"]
-    print("\nDNN Classification Report:\n", classification_report(y_test, dnn_preds, target_names=target_names))
+    print("\nDNN Classification Report:\n", classification_report(y_test, dnn_preds, labels=[0, 1, 2, 3], target_names=target_names, zero_division=0))
     
     # Save metrics to CSV
     import pandas as pd

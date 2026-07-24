@@ -12,7 +12,13 @@ from src.eda import perform_eda
 from src.autoencoder import build_and_train_autoencoder
 from src.clustering import perform_clustering, visualize_clusters, evaluate_clusters
 from src.models import train_baseline_model, train_deep_learning_model
+import random
+import tensorflow as tf
 
+# Set seeds for reproducibility
+np.random.seed(42)
+random.seed(42)
+tf.random.set_seed(42)
 def main():
     print("=== Bank Customer Classification & Segmentation Pipeline ===")
     os.makedirs('outputs', exist_ok=True)
@@ -205,13 +211,71 @@ def main():
     plt.savefig(os.path.join('figures', 'feature_importances.png'))
     plt.close()
     
+    # 2.9 Boxplots for Top 5 Features across Clusters (Before and After Preprocessing)
+    print("\n--- Generating Boxplots for Top 5 Features ---")
+    top_5_features = [feature_names[i] for i in indices[:5]]
+
+    # Before Preprocessing (Original Raw Data)
+    temp_df_before = df_train.copy()
+    # Compute ALL engineered features so they show up in 'before prep' as well
+    temp_df_before = engineer_features(temp_df_before)
+        
+    # Generate Distributions for the exactly 5 top features (3x2 layout)
+    plt.figure(figsize=(18, 10))
+    for i, feature in enumerate(top_5_features):
+        if feature in temp_df_before.columns:
+            plt.subplot(2, 3, i+1)
+            sns.histplot(temp_df_before[feature], bins=30, kde=True, color='skyblue')
+            plt.title(f'Distribution of {feature}', fontsize=16)
+            plt.xlabel(feature, fontsize=14)
+            plt.ylabel('Count', fontsize=14)
+            plt.xticks(fontsize=12)
+            plt.yticks(fontsize=12)
+    plt.tight_layout()
+    plt.savefig(os.path.join('figures', 'distributions.png'), dpi=600, bbox_inches='tight')
+    plt.close()
+    
+
+        
+    # Filter features that exist in the original dataset (or the ones we just computed)
+    features_before = [f for f in top_5_features if f in temp_df_before.columns]
+    
+    if features_before:
+        # df_train_engineered contains the assigned cluster labels
+        temp_df_before['Customer_Type'] = df_train_engineered['Customer_Type'].values
+        
+        plt.figure(figsize=(16, 10))
+        for i, feature in enumerate(features_before, 1):
+            plt.subplot(2, 3, i)
+            sns.boxplot(x='Customer_Type', y=feature, data=temp_df_before, palette='viridis')
+            plt.title(f"Before Prep: {feature}")
+            plt.xticks(rotation=45)
+            plt.ylabel("Original Value")
+            plt.xlabel("")
+        plt.tight_layout()
+        plt.savefig(os.path.join('figures', 'top5_features_boxplots_before_prep.png'), dpi=600, bbox_inches='tight')
+        plt.close()
+        
+    # After Preprocessing (Filled missing values, capped outliers, etc.)
+    plt.figure(figsize=(16, 10))
+    for i, feature in enumerate(top_5_features, 1):
+        plt.subplot(2, 3, i)
+        sns.boxplot(x='Customer_Type', y=feature, data=df_train_engineered, palette='viridis')
+        plt.title(f"After Prep: {feature}")
+        plt.xticks(rotation=45)
+        plt.ylabel("Processed Value")
+        plt.xlabel("")
+    plt.tight_layout()
+    plt.savefig(os.path.join('figures', 'top5_features_boxplots_after_prep.png'), dpi=600, bbox_inches='tight')
+    plt.close()
+    
     # 3. F1-Score
     plt.figure(figsize=(8, 5))
     plt.bar(['Random Forest', 'Deep Neural Network'], [rf_f1, dnn_f1], color=['blue', 'green'])
     plt.ylabel('F1-Score (Weighted)')
     plt.title('Model vs F1-Score')
     plt.ylim(0, 1.05)
-    plt.savefig(os.path.join('figures', 'model_vs_f1_score.png'))
+    plt.savefig(os.path.join('figures', 'model_vs_f1_score.png'), dpi=600, bbox_inches='tight')
     plt.close()
     
     # 4. Epoch vs Loss

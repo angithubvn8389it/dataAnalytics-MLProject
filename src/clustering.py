@@ -88,7 +88,10 @@ def perform_clustering(features_for_clustering, df, n_clusters=4):
             df_m = pd.DataFrame([new_row])
     else:
         df_m = pd.DataFrame([new_row])
-    df_m.to_csv(metrics_path, index=False)
+    try:
+        df_m.to_csv(metrics_path, index=False)
+    except PermissionError:
+        print(f"\nWARNING: Could not save metrics to {metrics_path}. Please close the file if it's open in another program.")
     new_cluster_labels, named_labels, label_map, id_map = assign_cluster_labels(df, cluster_labels)
     cluster_labels = np.array(new_cluster_labels)
     df['Cluster'] = cluster_labels

@@ -11,7 +11,7 @@ if base_dir not in sys.path:
 
 from src.recommendation import predict_and_recommend
 
-st.set_page_config(page_title="Dashboard phân khúc khách hàng", page_icon="🏦", layout="wide")
+st.set_page_config(page_title="Dashboard Phân khúc khách hàng ngân hàng", page_icon="🏦", layout="wide")
 
 # Inject Custom CSS for Demo Polish
 st.markdown("""
@@ -44,7 +44,7 @@ st.markdown("""
 """, unsafe_allow_html=True)
 
 # Hero Section
-st.title("🏦 Dashboard phân loại & phân khúc khách hàng ngân hàng")
+st.title("🏦 Dashboard Phân khúc khách hàng ngân hàng và Khuyến nghị dịch vụ tài chính")
 st.markdown("""
 Chào mừng bạn đến với dashboard phân khúc khách hàng tương tác. Công cụ này cung cấp cái nhìn tổng quan về phân tích dữ liệu khám phá, kết quả phân cụm, hiệu suất mô hình phân loại và **Công cụ đề xuất cá nhân hóa** do AI thúc đẩy.
 ***
@@ -97,16 +97,20 @@ with tab2:
     st.subheader("Phân phối đặc trưng")
     with st.expander("Tại sao cần xem xét phân phối?", expanded=False):
         st.write("Hiểu được sự phân phối của từng đặc trưng giúp chúng ta xác định độ lệch, ngoại lệ và nhu cầu chuẩn hóa dữ liệu trước khi đưa vào mô hình học máy.")
-    img_dist = load_image(os.path.join(base_dir, 'figures', 'feature_distributions.png'))
+    img_dist = load_image(os.path.join(base_dir, 'figures', 'distributions.png'))
     if img_dist:
         st.image(img_dist, use_container_width=True)
-        
+
     st.subheader("Biểu đồ hộp các đặc trưng")
     with st.expander("Tại sao cần xem biểu đồ hộp?", expanded=False):
         st.write("Biểu đồ hộp giúp nhận diện trực quan các ngoại lệ và hiểu sự phân tán, các tứ phân vị, và trung vị của dữ liệu, điều này rất quan trọng để phát hiện bất thường.")
-    img_box = load_image(os.path.join(base_dir, 'figures', 'boxplot_before_after_preprocessing.png'))
-    if img_box:
-        st.image(img_box, caption="Biểu đồ hộp đặc trưng (trước vs sau khi tiền xử lý)", use_container_width=True)
+    img_box_before = load_image(os.path.join(base_dir, 'figures', 'top5_features_boxplots_before_prep.png'))
+    if img_box_before:
+        st.image(img_box_before, caption="Biểu đồ hộp đặc trưng (Trước tiền xử lý)", use_container_width=True)
+        
+    img_box_after = load_image(os.path.join(base_dir, 'figures', 'top5_features_boxplots_after_prep.png'))
+    if img_box_after:
+        st.image(img_box_after, caption="Biểu đồ hộp đặc trưng (Sau tiền xử lý)", use_container_width=True)
         
     st.subheader("Khối lượng dữ liệu trước và sau tiền xử lý")
     # Explicitly show the dataset counts
@@ -217,11 +221,11 @@ with tab4:
             st.image(img_loss, caption="Epoch vs tổn thất (Loss)", use_container_width=True)
 
 with tab5:
-    st.header("💡 Công cụ đề xuất cá nhân hóa")
+    st.header("💡 Công cụ đề xuất dịch vụ tài chính cá nhân hóa")
     st.markdown("Nhập các số liệu tài chính của khách hàng dưới đây để phân loại hồ sơ của họ và nhận các đề xuất dịch vụ ngân hàng phù hợp theo thời gian thực.")
     
     with st.form("recommendation_form"):
-        st.subheader("Dữ liệu tài chính khách hàng")
+        st.subheader("Dữ liệu tài chính của khách hàng")
         col_a, col_b, col_c = st.columns(3)
         with col_a:
             balance = st.number_input("Số dư ($)", min_value=0.0, value=1500.0)
@@ -256,16 +260,16 @@ with tab5:
                 
                 # Map ID to name
                 cluster_names = {
-                    0: "Khách hàng tiết kiệm",
-                    1: "Khách hàng cao cấp",
+                    0: "Khách hàng tiềm năng",
+                    1: "Khách hàng trung thành",
                     2: "Khách hàng rủi ro cao",
-                    3: "Khách hàng thường xuyên"
+                    3: "Khách hàng VIP"
                 }
                 
                 profile_name = cluster_names.get(cluster_id)
                 st.markdown("---")
                 st.markdown(f"<h3 style='text-align: center; color: #1E88E5;'>🎉 Hồ sơ dự đoán: {profile_name}</h3>", unsafe_allow_html=True)
-                st.markdown(f"<p style='text-align: center; font-size: 1.1em;'>Dựa trên các số liệu được cung cấp, khách hàng này thuộc về <b>Cụm {cluster_id}</b>.</p>", unsafe_allow_html=True)
+                st.markdown(f"<p style='text-align: center; font-size: 1.1em;'>Dựa trên các số liệu được cung cấp, khách hàng này thuộc về <b>Cụm khách hàng số {cluster_id}</b>.</p>", unsafe_allow_html=True)
                 st.markdown("<br>", unsafe_allow_html=True)
                 
                 # Separate product and service
@@ -275,10 +279,10 @@ with tab5:
                 col1, col2 = st.columns(2)
                 
                 with col1:
-                    st.info(f"#### 💳 Sản phẩm được đề xuất\n\n**{prod_rec[0].split('** ')[-1]}**" if prod_rec else "#### 💳 Sản phẩm được đề xuất\n\nN/A")
+                    st.info(f"#### 💳 Sản phẩm tài chính được đề xuất bởi ngân hàng\n\n**{prod_rec[0].split('** ')[-1]}**" if prod_rec else "#### 💳 Sản phẩm tài chính được đề xuất\n\nN/A")
                 
                 with col2:
-                    st.success(f"#### 🏦 Dịch vụ được đề xuất\n\n**{serv_rec[0].split('** ')[-1]}**" if serv_rec else "#### 🏦 Dịch vụ được đề xuất\n\nN/A")
+                    st.success(f"#### 🏦 Dịch vụ tài chính được đề xuất bởi ngân hàng\n\n**{serv_rec[0].split('** ')[-1]}**" if serv_rec else "#### 🏦 Dịch vụ tài chính được đề xuất\n\nN/A")
                     
             except Exception as e:
                 st.error(f"Đã xảy ra lỗi: {e}. Vui lòng đảm bảo các mô hình đã được huấn luyện bằng cách chạy `main.py` trước.")
